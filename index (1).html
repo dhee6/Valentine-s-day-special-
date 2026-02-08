@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💝 Valentine's Surprise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .hearts {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .question {
+            font-size: 24px;
+            color: #333;
+            margin: 30px 0;
+            font-weight: 500;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .no-btn {
+            background: #e0e0e0;
+            color: #666;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            background: #d0d0d0;
+        }
+
+        .message {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message h2 {
+            color: #d32f2f;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .message p {
+            color: #333;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .sad-message {
+            background: linear-gradient(135deg, #e0e0e0 0%, #c0c0c0 100%);
+        }
+
+        .floating-hearts {
+            position: fixed;
+            pointer-events: none;
+            font-size: 30px;
+            animation: float 3s ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        .reason-section {
+            display: none;
+            margin-top: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e91e63;
+            border-radius: 15px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 15px;
+        }
+
+        .arrow-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .arrow-btn:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
+        }
+
+        .think-again-section {
+            display: none;
+            padding: 25px;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        .last-chance-section {
+            display: none;
+            padding: 25px;
+            background: linear-gradient(135deg, #ff7675 0%, #d63031 100%);
+            border-radius: 20px;
+            margin-top: 20px;
+            color: white;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: scale(1.05);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hearts">💖💕💝</div>
+        <h1>Happy Valentine's Day!</h1>
+        
+        <div class="question" id="mainQuestion">
+            Will you be my Valentine? 🌹
+        </div>
+
+        <div class="buttons" id="mainButtons">
+            <button class="yes-btn" onclick="handleYes()">Yes! 💗</button>
+            <button class="no-btn" onclick="handleNo()">No</button>
+        </div>
+
+        <div id="yesMessage" class="message">
+            <h2>🎉 Yay! 🎉</h2>
+            <p>You just made my day! I promise to make you smile every single day. You're the most amazing person, and I'm so lucky to have you in my life! 💕</p>
+            <p style="margin-top: 15px;">Happy Valentine's Day, my love! ❤️</p>
+        </div>
+
+        <!-- Stage 1: Reason Section -->
+        <div id="reasonSection" class="reason-section">
+            <h2 style="color: #e91e63; margin-bottom: 15px;">😢 Why not?</h2>
+            <p style="margin-bottom: 15px;">Please tell me your reason...</p>
+            <textarea id="reasonText" placeholder="Type your reason here..."></textarea>
+            <button class="arrow-btn" onclick="submitReason()">Submit Reason ➜</button>
+        </div>
+
+        <!-- Stage 2: Think Again Section (WhatsApp redirect) -->
+        <div id="thinkAgainSection" class="think-again-section">
+            <h2 style="color: #d35400; margin-bottom: 15px;">💭 Think Again...</h2>
+            <p style="font-size: 18px; margin-bottom: 20px;">Maybe we should talk about this? Let me know on WhatsApp! 💬</p>
+            <button class="whatsapp-btn" onclick="goToWhatsApp()">📱 Message on WhatsApp</button>
+            <p style="margin-top: 20px; font-size: 14px; color: #666;">Or reconsider your answer:</p>
+            <button class="yes-btn" onclick="handleYes()" style="margin-top: 10px;">I Changed My Mind - YES! 💗</button>
+            <button class="no-btn" onclick="showLastChance()" style="margin-top: 10px;">Still No</button>
+        </div>
+
+        <!-- Stage 3: Last Chance Section -->
+        <div id="lastChanceSection" class="last-chance-section">
+            <h2 style="margin-bottom: 15px;">⚠️ LAST CHANCE! ⚠️</h2>
+            <p style="font-size: 18px; margin-bottom: 20px;">Are you absolutely sure? This is your final chance to say YES! 🥺</p>
+            <p style="font-size: 16px; margin-bottom: 20px;">If you click "No" again, I'll be really heartbroken... 💔</p>
+            <button class="yes-btn" onclick="handleYes()" style="margin: 10px;">YES! I Want to Be Your Valentine! 💗</button>
+            <button class="no-btn" onclick="finalNo()" style="margin: 10px; background: #2d3436; color: white;">Final No 😢</button>
+        </div>
+
+        <!-- Stage 4: Final Heartbreak -->
+        <div id="finalSection" class="message sad-message hidden">
+            <h2>💔 My Heart is Broken 💔</h2>
+            <p style="margin-bottom: 15px;">I respect your decision... but I had to try! 😢</p>
+            <p style="font-size: 14px; color: #666;">If you ever change your mind, you know where to find me! ❤️</p>
+        </div>
+
+
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        let userReason = '';
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-hearts';
+            heart.textContent = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+
+        function handleYes() {
+            document.getElementById('yesMessage').style.display = 'block';
+            document.getElementById('reasonSection').style.display = 'none';
+            document.getElementById('thinkAgainSection').style.display = 'none';
+            document.getElementById('lastChanceSection').style.display = 'none';
+            document.getElementById('finalSection').classList.add('hidden');
+            
+            // Create multiple floating hearts
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createFloatingHeart(), i * 200);
+            }
+            
+            // Hide buttons
+            document.getElementById('mainButtons').style.display = 'none';
+            document.getElementById('mainQuestion').textContent = '💕 You said YES! 💕';
+        }
+
+        function handleNo() {
+            noClickCount++;
+            
+            // Hide main buttons
+            document.getElementById('mainButtons').style.display = 'none';
+            document.getElementById('mainQuestion').textContent = '😢 You said no...';
+            
+            // Show reason section
+            document.getElementById('reasonSection').style.display = 'block';
+        }
+
+        function submitReason() {
+            userReason = document.getElementById('reasonText').value;
+            
+            if (userReason.trim() === '') {
+                alert('Please write your reason! 💭');
+                return;
+            }
+            
+            // Hide reason section, show think again section
+            document.getElementById('reasonSection').style.display = 'none';
+            document.getElementById('thinkAgainSection').style.display = 'block';
+        }
+
+        function goToWhatsApp() {
+            const phoneNumber = '919444765882'; // WhatsApp format with country code
+            const message = userReason 
+                ? `Hi! I saw your Valentine's message. My reason was: "${userReason}". But I want to talk about it! 💕`
+                : `Hi! I saw your Valentine's message. Let's talk! 💕`;
+            
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        function showLastChance() {
+            // Hide think again section
+            document.getElementById('thinkAgainSection').style.display = 'none';
+            
+            // Show last chance section
+            document.getElementById('lastChanceSection').style.display = 'block';
+        }
+
+        function finalNo() {
+            // Hide last chance section
+            document.getElementById('lastChanceSection').style.display = 'none';
+            
+            // Show final heartbreak message
+            document.getElementById('finalSection').classList.remove('hidden');
+            document.getElementById('finalSection').style.display = 'block';
+            
+            // Change question
+            document.getElementById('mainQuestion').textContent = '💔 Goodbye... 💔';
+        }
+    </script>
+</body>
+</html>
